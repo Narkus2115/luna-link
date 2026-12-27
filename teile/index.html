@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heiligabend bei Mama, alle Teile</title>
+<meta name="robots" content="noindex">
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#1c1310; color:#f6f1ea; font-family:Georgia,"Times New Roman",serif; min-height:100vh; padding:20px 16px 32px; }
+  main { width:100%; max-width:400px; margin:0 auto; text-align:center; }
+  h1 { font-weight:normal; font-size:26px; margin-bottom:4px; }
+  p { color:#d9c9a8; font-size:16px; line-height:1.5; margin-bottom:16px; }
+  video { width:100%; max-height:72vh; border-radius:14px; background:#000; display:block; margin-bottom:18px; }
+  a { display:block; background:#f6f1ea; color:#1c1310; text-decoration:none; padding:16px 18px; border-radius:30px; font-size:16px; }
+  button { width:100%; background:none; color:#f6f1ea; border:1px solid #d9c9a8; padding:14px 18px; border-radius:30px; font:inherit; font-size:16px; margin-bottom:10px; cursor:pointer; }
+  button.an { background:#d9c9a8; color:#1c1310; }
+  small { display:block; color:#a89a8c; font-size:12px; margin-top:18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Heiligabend bei Mama</h1>
+  <p id="t">Alle Teile bis jetzt 🤍</p>
+  <video id="v" controls playsinline preload="metadata"></video>
+  <div id="l"></div>
+  <a href="https://www.instagram.com/luna.aestheticofficial/">Zurück zu Instagram</a>
+  <small>Alle Inhalte sind KI generiert.</small>
+</main>
+<script>
+// Folge n+1 ist vorab dabei; Termine 6 Uhr Berlin = 05:00 UTC
+var bis = [[5,"2026-12-28T05:00Z"],[6,"2026-12-29T05:00Z"],[7,"2026-12-30T05:00Z"]], n = 8;
+for (var i = 0; i < bis.length; i++) if (new Date() < new Date(bis[i][1])) { n = bis[i][0]; break; }
+var vorab = new Date() < new Date("2026-12-31T05:00Z");
+var v = document.getElementById("v"), l = document.getElementById("l");
+function zeig(k, los) {
+  v.src = "/m/r-heiligabend-teil" + k + ".mp4#t=0.1";
+  for (var j = 0; j < l.children.length; j++) l.children[j].className = l.children[j].value == k ? "an" : "";
+  if (los) { v.scrollIntoView({behavior:"smooth", block:"center"}); v.play(); }
+}
+for (var k = n; k > 0; k--) {
+  var b = document.createElement("button");
+  b.value = k; b.textContent = "Teil " + k + (k == n && vorab ? ", vorab für dich" : "");
+  b.onclick = function () { zeig(this.value, true); };
+  l.appendChild(b);
+}
+zeig(n, false);
+</script>
+</body>
+</html>
