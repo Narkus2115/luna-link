@@ -30,8 +30,7 @@
   <h2>Ein Mann, zwei Witwen</h2>
   <a class="bild" href="https://www.youtube.com/shorts/vE69tGY_OxU"><img src="/m/c-zwei-witwen-yt.jpg" alt="Ein Mann, zwei Witwen, Teil 1" width="640" height="640"></a>
   <a class="neu" href="https://www.youtube.com/shorts/vE69tGY_OxU">Teil 1 auf YouTube ansehen</a>
-  <a class="neu" id="t2" href="https://www.youtube.com/shorts/3tP83jj0bwc" hidden>Teil 2 auf YouTube ansehen</a>
-  <a class="neu" id="t3" href="https://www.youtube.com/shorts/6_2nHE5Wvb4" hidden>Teil 3 auf YouTube ansehen</a>
+  <div id="w"></div>
   <video id="v" controls playsinline preload="metadata" hidden></video>
   <h2>Mamas Lüge</h2>
   <div id="m"></div>
@@ -41,8 +40,16 @@
   <small>Alle Inhalte sind KI generiert.</small>
 </main>
 <script>
-if (new Date() >= new Date("2027-01-02T04:00Z")) document.getElementById("t2").hidden = false;
-if (new Date() >= new Date("2027-01-03T04:00Z")) document.getElementById("t3").hidden = false;
+// Ein Mann, zwei Witwen: jeden Tag um 5 Uhr Berlin (04:00 UTC) kommt ein Teil dazu, Teil n am n. Januar
+var zw = ["3tP83jj0bwc", "6_2nHE5Wvb4", "4OQUJ1cmo3E", "SP70FbuYkFw", "nWu5HSJofx8", "lBeAMvYOElY", "XezuZIJ4kAI", "TmbdkPRizwQ", "ua4r3sWYUPw"];
+zw.forEach(function (id, i) {
+  var nr = i + 2;
+  if (new Date() < new Date("2027-01-" + (nr < 10 ? "0" : "") + nr + "T04:00Z")) return;
+  var a = document.createElement("a");
+  a.className = "neu"; a.href = "https://www.youtube.com/shorts/" + id;
+  a.textContent = (nr == 10 ? "Finale" : "Teil " + nr) + " auf YouTube ansehen";
+  document.getElementById("w").appendChild(a);
+});
 // Folge n+1 ist vorab dabei; Termine 6 Uhr Berlin = 05:00 UTC
 var bis = [[5,"2026-12-28T05:00Z"],[6,"2026-12-29T05:00Z"],[7,"2026-12-30T05:00Z"]], n = 8;
 for (var i = 0; i < bis.length; i++) if (new Date() < new Date(bis[i][1])) { n = bis[i][0]; break; }
