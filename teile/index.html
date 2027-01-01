@@ -16,16 +16,21 @@
   a { display:block; background:#f6f1ea; color:#1c1310; text-decoration:none; padding:16px 18px; border-radius:30px; font-size:16px; }
   button { width:100%; background:none; color:#f6f1ea; border:1px solid #d9c9a8; padding:14px 18px; border-radius:30px; font:inherit; font-size:16px; margin-bottom:10px; cursor:pointer; }
   button.an { background:#d9c9a8; color:#1c1310; }
+  video[hidden] { display:none; }
+  a.neu { background:#d9c9a8; font-size:19px; padding:18px; margin-bottom:26px; }
+  a.bild { padding:0; background:none; margin-bottom:12px; }
+  a.bild img { width:100%; height:auto; border-radius:14px; display:block; }
   small { display:block; color:#a89a8c; font-size:12px; margin-top:18px; }
 </style>
 </head>
 <body>
 <main>
   <h1>Lunas Miniserien</h1>
-  <p id="t">Meine neue Serie ist da 🤍 Hier siehst du Teil 1 zuerst.</p>
-  <video id="v" controls playsinline preload="metadata"></video>
+  <p id="t">Meine neue Serie ist da 🤍 Teil 1 läuft auf YouTube.</p>
   <h2>Ein Mann, zwei Witwen</h2>
-  <div id="w"></div>
+  <a class="bild" href="https://www.youtube.com/shorts/vE69tGY_OxU"><img src="/m/c-zwei-witwen-yt.jpg" alt="Ein Mann, zwei Witwen, Teil 1" width="640" height="640"></a>
+  <a class="neu" href="https://www.youtube.com/shorts/vE69tGY_OxU">Teil 1 auf YouTube ansehen</a>
+  <video id="v" controls playsinline preload="metadata" hidden></video>
   <h2>Mamas Lüge</h2>
   <div id="m"></div>
   <h2>Heiligabend bei Mama</h2>
@@ -38,13 +43,14 @@
 var bis = [[5,"2026-12-28T05:00Z"],[6,"2026-12-29T05:00Z"],[7,"2026-12-30T05:00Z"]], n = 8;
 for (var i = 0; i < bis.length; i++) if (new Date() < new Date(bis[i][1])) { n = bis[i][0]; break; }
 var vorab = new Date() < new Date("2026-12-31T05:00Z");
-var v = document.getElementById("v"), l = document.getElementById("l"), m = document.getElementById("m"), w = document.getElementById("w");
+var v = document.getElementById("v"), l = document.getElementById("l"), m = document.getElementById("m");
 function zeig(k, los, serie) {
   serie = serie || "heiligabend";
   v.src = "/m/r-" + serie + "-teil" + k + ".mp4#t=0.1";
-  [[l,"heiligabend"],[m,"mamas-luege"],[w,"zwei-witwen"]].forEach(function (x) {
+  [[l,"heiligabend"],[m,"mamas-luege"]].forEach(function (x) {
     for (var j = 0; j < x[0].children.length; j++) x[0].children[j].className = x[1] == serie && x[0].children[j].value == k ? "an" : "";
   });
+  v.hidden = false;
   if (los) { v.scrollIntoView({behavior:"smooth", block:"center"}); v.play(); }
 }
 for (var k = n; k > 0; k--) {
@@ -61,14 +67,6 @@ for (var i = ml.length - 1; i >= 0; i--) if (new Date() >= new Date(ml[i][1])) {
   c.onclick = function () { zeig(this.value, true, "mamas-luege"); };
   m.appendChild(c);
 }
-// Ein Mann, zwei Witwen: neue Serie, steht oben und startet zuerst
-[1].forEach(function (k) {
-  var d = document.createElement("button");
-  d.value = k; d.textContent = "Teil " + k;
-  d.onclick = function () { zeig(this.value, true, "zwei-witwen"); };
-  w.appendChild(d);
-});
-zeig(1, false, "zwei-witwen");
 </script>
 </body>
 </html>
