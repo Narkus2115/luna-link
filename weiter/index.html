@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Mann, zwei Witwen</title>
+<meta name="robots" content="noindex">
+<style>
+  body { background:#1c1310; color:#f6f1ea; font-family:Georgia,"Times New Roman",serif; min-height:100vh; margin:0; padding:30vh 16px 0; text-align:center; }
+  a { display:block; max-width:360px; margin:20px auto; background:#d9c9a8; color:#1c1310; text-decoration:none; padding:18px; border-radius:30px; font-size:19px; }
+</style>
+</head>
+<body>
+<p>Die Folge startet auf YouTube 🤍</p>
+<a id="a" href="https://www.youtube.com/@luna.aestheticofficial">👉 Hier klicken</a>
+<script>
+// Ziel des Knopfs im Bot „Next“. Neue Folge: [ab wann (UTC), Short]. 04:00 UTC = 5 Uhr Berlin (Winterzeit)
+var f = [["2027-01-01T00:00Z","vE69tGY_OxU"],["2027-01-02T04:00Z","3tP83jj0bwc"]], z;
+for (var i = 0; i < f.length; i++) if (new Date() >= new Date(f[i][0])) z = f[i][1];
+if (z) { var u = "https://www.youtube.com/shorts/" + z; document.getElementById("a").href = u; location.replace(u); }
+</script>
+</body>
+</html>
