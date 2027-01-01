@@ -22,8 +22,10 @@
 <body>
 <main>
   <h1>Lunas Miniserien</h1>
-  <p id="t">Alle Teile bis jetzt 🤍</p>
+  <p id="t">Meine neue Serie ist da 🤍 Hier siehst du Teil 1 zuerst.</p>
   <video id="v" controls playsinline preload="metadata"></video>
+  <h2>Ein Mann, zwei Witwen</h2>
+  <div id="w"></div>
   <h2>Mamas Lüge</h2>
   <div id="m"></div>
   <h2>Heiligabend bei Mama</h2>
@@ -36,11 +38,11 @@
 var bis = [[5,"2026-12-28T05:00Z"],[6,"2026-12-29T05:00Z"],[7,"2026-12-30T05:00Z"]], n = 8;
 for (var i = 0; i < bis.length; i++) if (new Date() < new Date(bis[i][1])) { n = bis[i][0]; break; }
 var vorab = new Date() < new Date("2026-12-31T05:00Z");
-var v = document.getElementById("v"), l = document.getElementById("l"), m = document.getElementById("m");
+var v = document.getElementById("v"), l = document.getElementById("l"), m = document.getElementById("m"), w = document.getElementById("w");
 function zeig(k, los, serie) {
   serie = serie || "heiligabend";
   v.src = "/m/r-" + serie + "-teil" + k + ".mp4#t=0.1";
-  [[l,"heiligabend"],[m,"mamas-luege"]].forEach(function (x) {
+  [[l,"heiligabend"],[m,"mamas-luege"],[w,"zwei-witwen"]].forEach(function (x) {
     for (var j = 0; j < x[0].children.length; j++) x[0].children[j].className = x[1] == serie && x[0].children[j].value == k ? "an" : "";
   });
   if (los) { v.scrollIntoView({behavior:"smooth", block:"center"}); v.play(); }
@@ -59,7 +61,14 @@ for (var i = ml.length - 1; i >= 0; i--) if (new Date() >= new Date(ml[i][1])) {
   c.onclick = function () { zeig(this.value, true, "mamas-luege"); };
   m.appendChild(c);
 }
-zeig(n, false);
+// Ein Mann, zwei Witwen: neue Serie, steht oben und startet zuerst
+[1].forEach(function (k) {
+  var d = document.createElement("button");
+  d.value = k; d.textContent = "Teil " + k;
+  d.onclick = function () { zeig(this.value, true, "zwei-witwen"); };
+  w.appendChild(d);
+});
+zeig(1, false, "zwei-witwen");
 </script>
 </body>
 </html>
