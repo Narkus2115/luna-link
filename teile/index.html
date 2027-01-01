@@ -31,6 +31,7 @@
   <a class="bild" href="https://www.youtube.com/shorts/vE69tGY_OxU"><img src="/m/c-zwei-witwen-yt.jpg" alt="Ein Mann, zwei Witwen, Teil 1" width="640" height="640"></a>
   <a class="neu" href="https://www.youtube.com/shorts/vE69tGY_OxU">Teil 1 auf YouTube ansehen</a>
   <a class="neu" id="t2" href="https://www.youtube.com/shorts/3tP83jj0bwc" hidden>Teil 2 auf YouTube ansehen</a>
+  <a class="neu" id="t3" href="https://www.youtube.com/shorts/6_2nHE5Wvb4" hidden>Teil 3 auf YouTube ansehen</a>
   <video id="v" controls playsinline preload="metadata" hidden></video>
   <h2>Mamas Lüge</h2>
   <div id="m"></div>
@@ -41,6 +42,7 @@
 </main>
 <script>
 if (new Date() >= new Date("2027-01-02T04:00Z")) document.getElementById("t2").hidden = false;
+if (new Date() >= new Date("2027-01-03T04:00Z")) document.getElementById("t3").hidden = false;
 // Folge n+1 ist vorab dabei; Termine 6 Uhr Berlin = 05:00 UTC
 var bis = [[5,"2026-12-28T05:00Z"],[6,"2026-12-29T05:00Z"],[7,"2026-12-30T05:00Z"]], n = 8;
 for (var i = 0; i < bis.length; i++) if (new Date() < new Date(bis[i][1])) { n = bis[i][0]; break; }
